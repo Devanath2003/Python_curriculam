@@ -1,13 +1,15 @@
 
+from pathlib import Path
 import logging 
 def setup_logger(name:str = "spendsense") -> logging.Logger :
+    path = Path(__file__).resolve().parent.parent/ "app.log" # to make sure the app.log saving in correct folder
 
     logging.basicConfig(
         level= logging.INFO,
         format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
         handlers=[
-            logging.FileHandler("app.log", encoding="utf-8"),
+            logging.FileHandler(path, encoding="utf-8"),
             logging.StreamHandler()
         ]
 
